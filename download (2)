@@ -1,0 +1,20 @@
+#!/bin/bash
+# ─── EC2 Instance Setup Script ─────────────────────────────────────────────
+# Run once on fresh EC2 instance
+
+sudo apt-get update -y
+sudo apt-get install -y python3.9 python3-pip git wget
+
+# Install Python packages
+pip3 install streamlit mlflow dvc scikit-learn pandas numpy boto3 -q
+
+# Install DVC with S3 support
+pip3 install dvc-s3 -q
+
+# Setup AWS credentials (use IAM role in production)
+# aws configure
+
+echo "✅ EC2 setup complete!"
+python3 --version
+pip3 --version
+streamlit --version
